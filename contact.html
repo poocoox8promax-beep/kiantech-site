@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تماس با ما | کیان تک</title>
+  <meta name="description" content="ارتباط با پشتیبانی کیان تک و سفارش مستقیم از طریق ربات تلگرام و گفتگوی آنلاین" />
+  
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Broadcast Top Banner -->
+  <div id="site-broadcast-banner" class="site-broadcast-banner"></div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <button class="header-icon-btn" onclick="toggleMenuDrawer(true)" title="منوی سایت" style="display: flex;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="index.html" class="brand-logo">کیان تک</a>
+        <a href="admin.html" id="header-admin-pill" class="header-admin-pill" style="display: none;">بخش پنل ادمین</a>
+      </div>
+
+      <nav class="nav-links">
+        <a href="contact.html" class="nav-link active">تماس با ما</a>
+        <a href="about.html" class="nav-link">درباره ما</a>
+        <a href="products.html" class="nav-link">محصولات</a>
+        <a href="index.html" class="nav-link">خانه</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-dropdown-container">
+          <button id="header-user-btn" class="user-status-btn" onclick="openAuthModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>ورود / عضویت</span>
+          </button>
+          <div class="user-dropdown-menu" id="user-dropdown-menu">
+            <button class="user-dropdown-item user-dropdown-logout" onclick="logoutUser()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+              <span>خروج از اکانت</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="header-icon-btn" onclick="toggleCartDrawer(true)" title="سبد خرید">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-count-badge" id="cart-badge-count" style="display: none;">۰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-out Menu Drawer -->
+  <div class="menu-drawer-backdrop" id="menu-drawer-backdrop" onclick="toggleMenuDrawer(false)"></div>
+  <aside class="menu-drawer" id="site-menu-drawer">
+    <div class="menu-header">
+      <span style="font-weight: 900; font-size: 1.2rem;">منوی کیان تک</span>
+      <button onclick="toggleMenuDrawer(false)" style="font-size: 1.3rem;">✕</button>
+    </div>
+    <div class="menu-nav-list">
+      <a href="index.html" class="menu-nav-link" onclick="toggleMenuDrawer(false)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>صفحه اصلی</span>
+      </a>
+      <a href="products.html" class="menu-nav-link" onclick="toggleMenuDrawer(false)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span>محصولات و گجت‌ها</span>
+      </a>
+      <a href="about.html" class="menu-nav-link" onclick="toggleMenuDrawer(false)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <span>درباره ما</span>
+      </a>
+      <a href="contact.html" class="menu-nav-link active" onclick="toggleMenuDrawer(false)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <span>تماس با ما و سوالات متداول</span>
+      </a>
+      <a href="javascript:void(0)" class="menu-nav-link" onclick="toggleMenuDrawer(false); toggleLiveChat(true);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <span>پشتیبانی آنلاین درون سایت</span>
+      </a>
+      <a href="https://t.me/kiantechstorebot" target="_blank" class="menu-nav-link" style="color: var(--btn-telegram);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        <span>ربات ثبت سفارش تلگرام</span>
+      </a>
+    </div>
+    <div class="menu-user-footer" id="menu-user-box">
+      <!-- Populated by script.js -->
+    </div>
+  </aside>
+
+  <main class="container">
+    <!-- Contact Top Header -->
+    <section class="contact-top-section">
+      <h1 class="contact-title">همیشه در کنارتان هستیم</h1>
+      <p class="contact-subtitle">
+        سوالی دارید یا به راهنمایی نیاز دارید؟ از طریق روش‌های زیر یا پشتیبانی آنلاین و ربات تلگرام با ما در ارتباط باشید.
+      </p>
+    </section>
+
+    <!-- Communication Cards Grid -->
+    <section>
+      <div class="contact-channels-grid">
+        <!-- Telegram Bot Card -->
+        <div class="contact-card">
+          <div class="contact-icon-bubble">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+            </svg>
+          </div>
+          <h3 class="contact-card-title">ربات تلگرام</h3>
+          <p class="contact-card-desc">سفارش آسان و سریع تمام محصولات به همراه پیگیری وضعیت</p>
+          <a href="https://t.me/kiantechstorebot" target="_blank" class="contact-card-action">
+            <span>ورود به ربات @kiantechstorebot</span>
+            <span style="font-size: 1.1rem;">‹</span>
+          </a>
+        </div>
+
+        <!-- In-Site Live Support -->
+        <div class="contact-card">
+          <div class="contact-icon-bubble">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <h3 class="contact-card-title">پشتیبانی آنلاین درون سایت</h3>
+          <p class="contact-card-desc">گفتگوی مستقیم با کارشناسان کیان تک بدون نیاز به فیلترشکن</p>
+          <button onclick="toggleLiveChat(true)" class="contact-card-action" style="background: none; border: none; cursor: pointer; padding: 0;">
+            <span>باز کردن پنجره پشتیبانی آنلاین</span>
+            <span style="font-size: 1.1rem;">‹</span>
+          </button>
+        </div>
+
+        <!-- Instagram -->
+        <div class="contact-card">
+          <div class="contact-icon-bubble">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </div>
+          <h3 class="contact-card-title">اینستاگرام کیان تک</h3>
+          <p class="contact-card-desc">مشاهده ویدیوهای معرفی محصولات، آنباکس و تخفیف‌های مناسبتی</p>
+          <a href="#" class="contact-card-action">
+            <span>صفحه اینستاگرام کیان تک</span>
+            <span style="font-size: 1.1rem;">‹</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="faq-section">
+      <h2 class="section-heading-centered" style="margin-bottom: 32px;">سوالات متداول</h2>
+      
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>چگونه می‌توانم سفارشم را ثبت کنم؟</span>
+            <span class="faq-icon">‹</span>
+          </summary>
+          <div class="faq-content">
+            <p>شما می‌توانید محصول مورد نظر خود را از صفحه محصولات انتخاب کرده و با زدن دکمه «سفارش در تلگرام»، مستقیماً از طریق ربات رسمی کیان تک به آدرس @kiantechstorebot سفارشتان را تکمیل کنید.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>زمان تحویل سفارشات چقدر است؟</span>
+            <span class="faq-icon">‹</span>
+          </summary>
+          <div class="faq-content">
+            <p>سفارش‌های تهران معمولاً در کمتر از ۲۴ ساعت کاری و سفارش‌های سایر استان‌ها با پست پیشتاز بین ۲ الی ۴ روز کاری تحویل داده می‌شوند.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>آیا محصولات دارای ضمانت اصالت هستند؟</span>
+            <span class="faq-icon">‹</span>
+          </summary>
+          <div class="faq-content">
+            <p>بله، تمامی کالاهای موجود در کیان تک دارای ضمانت ۱۰۰٪ اصالت و ۷ روز مهلت تست و بازگشت وجه در صورت هرگونه مغایرت می‌باشند.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>چگونه می‌توانم نظر خود را درباره محصولات ثبت کنم؟</span>
+            <span class="faq-icon">‹</span>
+          </summary>
+          <div class="faq-content">
+            <p>با ورود به حساب کاربری خود و باز کردن صفحه یا جزئیات هر محصول، می‌توانید در بخش نظرات امتیاز و تجربه خود را ثبت نمایید.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- User Auth Modal -->
+  <div class="modal-backdrop" id="auth-modal-backdrop">
+    <div class="modal-dialog" style="max-width: 440px;">
+      <button class="modal-close-btn" onclick="closeAuthModal()">✕</button>
+      
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tab-login-btn" onclick="switchAuthTab('login')">ورود به حساب</button>
+        <button class="auth-tab-btn" id="tab-register-btn" onclick="switchAuthTab('register')">ثبت‌نام جدید</button>
+      </div>
+
+      <form id="auth-login-form">
+        <div class="auth-input-group">
+          <label class="auth-input-label">نام کاربری یا شماره موبایل:</label>
+          <input type="text" id="login-user" class="auth-input" placeholder="نام کاربری خود را وارد کنید" required />
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-input-label">رمز عبور:</label>
+          <input type="password" id="login-pass" class="auth-input" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-dark" style="width: 100%; margin-top: 12px;">ورود به حساب</button>
+      </form>
+
+      <form id="auth-register-form" style="display: none;">
+        <div class="auth-input-group">
+          <label class="auth-input-label">نام و نام خانوادگی:</label>
+          <input type="text" id="reg-name" class="auth-input" placeholder="مثال: علی احمدی" required />
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-input-label">شماره موبایل:</label>
+          <input type="tel" id="reg-phone" class="auth-input" placeholder="09123456789" required />
+        </div>
+        <button type="submit" class="btn btn-dark" style="width: 100%; margin-top: 12px;">ایجاد حساب کاربری</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Support Floating Chat Widget -->
+  <button class="live-chat-toggle-btn" onclick="toggleLiveChat()" title="پشتیبانی آنلاین درون سایت">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    <span class="chat-unread-dot" id="chat-unread-dot" style="display: none;"></span>
+  </button>
+
+  <div class="live-chat-box" id="live-chat-box">
+    <div class="chat-box-header">
+      <div class="chat-box-header-title">
+        <span class="chat-online-indicator"></span>
+        <span>پشتیبانی آنلاین کیان تک</span>
+      </div>
+      <button onclick="toggleLiveChat(false)" style="color: #fff; font-size: 1.1rem;">✕</button>
+    </div>
+    <div class="chat-messages-container" id="chat-messages-container">
+      <!-- Injected by script.js -->
+    </div>
+    
+    <div id="chat-auth-prompt" style="display: none; padding: 12px 16px; background: #fef2f2; border-top: 1px solid var(--border-subtle); flex-direction: column; gap: 8px; text-align: center;">
+      <span style="font-size: 0.82rem; color: var(--accent-red); font-weight: 600;">برای ارسال پیام در پشتیبانی باید وارد حساب خود شوید.</span>
+      <button class="btn btn-dark" style="font-size: 0.82rem; padding: 6px;" onclick="openAuthModal('login')">ورود / عضویت سریع</button>
+    </div>
+
+    <form class="chat-input-bar" id="chat-input-bar" onsubmit="sendLiveChatMessage(event)">
+      <input type="text" id="chat-input-text" class="chat-input-field" placeholder="پیام خود را بنویسید..." required />
+      <button type="submit" class="chat-send-btn" title="ارسال">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer-backdrop" id="cart-backdrop" onclick="toggleCartDrawer(false)"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3 style="font-size: 1.1rem; font-weight: 800;">سبد خرید</h3>
+      <button onclick="toggleCartDrawer(false)" style="color: var(--text-dark); font-size: 1.2rem;">✕</button>
+    </div>
+    <div class="cart-items-list" id="cart-items-list">
+      <!-- Injected by script.js -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>جمع کل:</span>
+        <span id="cart-total-price">۰ تومان</span>
+      </div>
+      <button class="btn btn-telegram" style="width: 100%;" onclick="checkoutCartInTelegram()">
+        ثبت سفارش در ربات تلگرام
+      </button>
+    </div>
+  </aside>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">کیان تک</div>
+      <div class="footer-links-row">
+        <a href="contact.html" class="footer-link-item">قوانین و مقررات</a>
+        <a href="about.html" class="footer-link-item">سیاست حریم خصوصی</a>
+        <a href="contact.html" class="footer-link-item">سوالات متداول</a>
+      </div>
+      <p class="footer-copy">© ۱۴۰۲ کیان تک. تمامی حقوق محفوظ است.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

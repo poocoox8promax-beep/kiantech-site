@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بخش پنل ادمین کیان تک | Kian Tech Admin</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Admin Top Header (با دکمه بخش پنل ادمین در کنار لوگوی کیان تک) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <a href="index.html" class="brand-logo">کیان تک</a>
+        <a href="admin.html" id="header-admin-pill" class="header-admin-pill active">بخش پنل ادمین</a>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">صفحه اصلی فروشگاه</a>
+        <a href="products.html" class="nav-link">کاتالوگ محصولات</a>
+        <a href="about.html" class="nav-link">درباره ما</a>
+        <a href="contact.html" class="nav-link">تماس با ما</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-outline" style="color: var(--accent-red); border-color: #fecaca; font-size: 0.85rem; padding: 6px 14px;" onclick="logoutUser()">
+          خروج از اکانت
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Dashboard Container -->
+  <main class="container admin-dashboard-container" id="admin-page-container">
+    
+    <!-- Status & Info Strip -->
+    <div class="admin-header-status-strip">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span class="admin-status-chip chip-badge-success">
+          <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981;"></span>
+          ربات تلگرام: فعال (<a href="https://t.me/kiantechstorebot" target="_blank" style="color: inherit; text-decoration: underline;">@kiantechstorebot</a>)
+        </span>
+        <span class="admin-status-chip" id="top-chip-pending-comments">نظرات در انتظار: ۰</span>
+        <span class="admin-status-chip" id="top-chip-active-chats">گفتگوهای پشتیبانی: ۰</span>
+        <span class="admin-status-chip" id="top-chip-blocked-users">کاربران مسدود: ۰</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <span id="admin-live-clock" style="font-weight: 800; color: var(--text-dark); font-variant-numeric: tabular-nums; font-size: 0.95rem;">--:--:--</span>
+        <span style="font-size: 0.78rem; background: var(--bg-card-subtle); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); font-weight: 700;">دسترسی مدیر ارشد: KIAN</span>
+      </div>
+    </div>
+
+    <!-- Executive Quick Actions & Live Search Bar -->
+    <div class="admin-executive-toolbar">
+      <div class="admin-top-search-wrap">
+        <svg class="admin-top-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="admin-global-search-input" class="admin-top-search-input" placeholder="جستجوی سریع در محصولات، کاربران، نظرات و پیام‌ها..." oninput="handleAdminGlobalSearch(this.value)" autocomplete="off" />
+        <div id="admin-search-dropdown" class="admin-search-results-dropdown">
+          <!-- Search results populated dynamically -->
+        </div>
+      </div>
+
+      <div class="admin-quick-action-buttons">
+        <button class="admin-action-btn btn-primary-dark" onclick="document.getElementById('add-product-modal').classList.add('open')">
+          <span>+ افزودن محصول</span>
+        </button>
+        <button class="admin-action-btn" onclick="openDirectMessageModal()">
+          <span>✉️ پیام مستقیم به کاربر</span>
+        </button>
+        <button class="admin-action-btn" onclick="switchAdminTab('broadcast')">
+          <span>📢 پیام همگانی</span>
+        </button>
+        <button class="admin-action-btn" onclick="openQuickBanModal()">
+          <span style="color: var(--accent-red);">🚫 مسدودسازی کاربر</span>
+        </button>
+        <button class="admin-action-btn" onclick="adminResetDemoData()" title="بازنشانی داده‌ها به حالت اولیه">
+          <span>🔄 بازنشانی داده‌ها</span>
+        </button>
+        <a href="index.html" target="_blank" class="admin-action-btn" style="text-decoration: none;">
+          <span>👁️ مشاهده فروشگاه</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Segmented Navigation Tabs (بخش‌های پنل ادمین) -->
+    <nav class="admin-tabs-nav" id="admin-tabs-navbar">
+      <button class="admin-tab-btn active" data-tab="products" onclick="switchAdminTab('products')">
+        <span>📦 مدیریت و اصلاح محصولات</span>
+        <span class="admin-tab-badge" id="tab-badge-products">۰</span>
+      </button>
+
+      <button class="admin-tab-btn" data-tab="support" onclick="switchAdminTab('support')">
+        <span>💬 مدیریت بخش پشتیبانی</span>
+        <span class="admin-tab-badge" id="tab-badge-support">۰</span>
+      </button>
+
+      <button class="admin-tab-btn" data-tab="comments" onclick="switchAdminTab('comments')">
+        <span>⭐ مدیریت بخش نظرات</span>
+        <span class="admin-tab-badge badge-alert" id="tab-badge-comments">۰</span>
+      </button>
+
+      <button class="admin-tab-btn" data-tab="broadcast" onclick="switchAdminTab('broadcast')">
+        <span>📢 ارسال پیام به تمام کاربر ها</span>
+        <span class="admin-tab-badge" id="tab-badge-broadcast">فعال</span>
+      </button>
+
+      <button class="admin-tab-btn" data-tab="blocked" onclick="switchAdminTab('blocked')">
+        <span>🚫 کاربران مسدود شده</span>
+        <span class="admin-tab-badge" id="tab-badge-blocked">۰</span>
+      </button>
+    </nav>
+
+    <!-- 1. Operational Panel: Products Management & Edit (بخش مدیریت و اصلاح محصول) -->
+    <div id="admin-view-products" class="admin-tab-panel">
+      <div class="admin-section-header">
+        <div>
+          <h3 style="font-size: 1.35rem; font-weight: 900;">مدیریت و اصلاح محصولات</h3>
+          <p style="font-size: 0.85rem; color: var(--text-subtle); margin-top: 4px;">افزودن محصول جدید، ویرایش قیمت و مشخصات، و حذف کالاهای موجود</p>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <div class="admin-section-active-badge">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span>
+            <span>انبار کالا فعال</span>
+          </div>
+          <button class="btn btn-dark" onclick="document.getElementById('add-product-modal').classList.add('open')">
+            <span>+ افزودن محصول جدید</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 20px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="category-pill active" onclick="adminFilterProductsByCategory('all', this)">همه محصولات</button>
+        <button class="category-pill" onclick="adminFilterProductsByCategory('headphones', this)">هدفون و هندزفری</button>
+        <button class="category-pill" onclick="adminFilterProductsByCategory('chargers', this)">شارژر و کابل</button>
+        <button class="category-pill" onclick="adminFilterProductsByCategory('powerbanks', this)">پاوربانک</button>
+        <button class="category-pill" onclick="adminFilterProductsByCategory('smartwatches', this)">ساعت هوشمند</button>
+        <button class="category-pill" onclick="adminFilterProductsByCategory('cases', this)">قاب و کاور</button>
+        <button class="category-pill" onclick="adminFilterProductsByCategory('accessories', this)">لوازم جانبی</button>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th style="width: 80px;">تصویر</th>
+              <th>نام محصول</th>
+              <th>دسته‌بندی</th>
+              <th>قیمت (تومان)</th>
+              <th style="text-align: left;">عملیات</th>
+            </tr>
+          </thead>
+          <tbody id="admin-products-table-body">
+            <!-- Products loaded via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2. Operational Panel: Support Management (بخش مدیریت پشتیبانی) -->
+    <div id="admin-view-support" class="admin-tab-panel" style="display: none;">
+      <div class="admin-section-header">
+        <div>
+          <h3 style="font-size: 1.35rem; font-weight: 900;">مدیریت بخش پشتیبانی</h3>
+          <p style="font-size: 0.85rem; color: var(--text-subtle); margin-top: 4px;">پاسخگویی زنده به گفتگوهای کاربران، ارسال پیام مستقیم با نام کاربری و مدیریت چت‌ها</p>
+        </div>
+        <div class="admin-section-active-badge">
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span>
+          <span>پشتیبانی آنلاین</span>
+        </div>
+      </div>
+
+      <!-- Direct Message Fast Bar -->
+      <div style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 18px 20px; margin-bottom: 24px;">
+        <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <span>✉️ ارسال پیام مستقیم به کاربر با نام کاربری:</span>
+        </h4>
+        <form onsubmit="handleAdminDirectSupportSubmit(event)" style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <input type="text" id="admin-direct-support-user" class="auth-input" placeholder="نام کاربری یا شماره کاربر..." style="flex: 1; min-width: 200px; padding: 10px 14px;" required />
+          <input type="text" id="admin-direct-support-text" class="auth-input" placeholder="متن پیام پشتیبانی را بنویسید..." style="flex: 2; min-width: 280px; padding: 10px 14px;" required />
+          <button type="submit" class="btn btn-dark" style="padding: 10px 22px; white-space: nowrap;">ارسال پیام</button>
+        </form>
+      </div>
+
+      <!-- Two-column Chat Manager -->
+      <div class="admin-chat-grid">
+        <!-- Thread List (Right) -->
+        <div class="admin-chat-threads-card">
+          <div style="padding: 16px 20px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+            <h4 style="font-size: 1rem; font-weight: 800;">گفتگوهای اخیر</h4>
+            <span class="badge-count" id="admin-threads-count">۰</span>
+          </div>
+          <div class="admin-threads-list" id="admin-chat-threads-list">
+            <!-- Threads loaded via JS -->
+          </div>
+        </div>
+
+        <!-- Chat History & Reply (Left) -->
+        <div class="admin-chat-detail-card" id="admin-chat-detail-box">
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 380px; color: var(--text-muted);">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <p style="margin-top: 14px; font-size: 0.95rem;">برای مشاهده و پاسخ به پیام‌ها، یک گفتگو را از لیست سمت راست انتخاب کنید.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Operational Panel: Comments Moderation (بخش مدیریت نظرات) -->
+    <div id="admin-view-comments" class="admin-tab-panel" style="display: none;">
+      <div class="admin-section-header">
+        <div>
+          <h3 style="font-size: 1.35rem; font-weight: 900;">مدیریت بخش نظرات</h3>
+          <p style="font-size: 0.85rem; color: var(--text-subtle); margin-top: 4px;">بررسی، تایید و انتشار دیدگاه‌های خریداران، حذف نظرات نامناسب یا مسدودسازی کاربر</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="category-pill active" onclick="filterAdminComments('all', this)">همه نظرات</button>
+          <button class="category-pill" onclick="filterAdminComments('pending', this)">در انتظار تایید</button>
+          <button class="category-pill" onclick="filterAdminComments('approved', this)">تایید شده</button>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>کاربر</th>
+              <th>محصول</th>
+              <th>امتیاز</th>
+              <th>متن نظر</th>
+              <th>تاریخ</th>
+              <th>وضعیت</th>
+              <th style="text-align: left;">عملیات</th>
+            </tr>
+          </thead>
+          <tbody id="admin-comments-table-body">
+            <!-- Comments loaded via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4. Operational Panel: Broadcast to All (ارسال پیام به تمام کاربر ها) -->
+    <div id="admin-view-broadcast" class="admin-tab-panel" style="display: none;">
+      <div class="admin-section-header">
+        <div>
+          <h3 style="font-size: 1.35rem; font-weight: 900;">ارسال پیام به تمام کاربر ها</h3>
+          <p style="font-size: 0.85rem; color: var(--text-subtle); margin-top: 4px;">ارسال پیام همگانی به صندوق پیام تمامی کاربران و نمایش بنر اطلاع‌رسانی در بالای صفحات سایت</p>
+        </div>
+        <div class="admin-section-active-badge">
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span>
+          <span>ارسال سراسری فعال</span>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px;">
+        <div>
+          <form onsubmit="adminSendBroadcast(event)">
+            <div class="auth-input-group">
+              <label class="auth-input-label">عنوان اطلاعیه (اختیاری):</label>
+              <input type="text" id="broadcast-title" class="auth-input" placeholder="مثال: جشنواره تخفیف پایان فصل کیان تک" />
+            </div>
+            <div class="auth-input-group">
+              <label class="auth-input-label">متن پیام همگانی:</label>
+              <textarea id="broadcast-msg" class="auth-input" rows="5" placeholder="متن پیامی که برای تمام کاربران ارسال می‌شود را بنویسید..." required></textarea>
+            </div>
+            <div class="auth-input-group" style="display: flex; align-items: center; gap: 10px; margin-bottom: 24px;">
+              <input type="checkbox" id="broadcast-show-banner" checked style="width: 18px; height: 18px; accent-color: #111;" />
+              <label for="broadcast-show-banner" style="font-size: 0.9rem; font-weight: 600; cursor: pointer;">
+                نمایش این پیام به عنوان نوار اعلان زرد رنگ در بالای تمامی صفحات سایت
+              </label>
+            </div>
+            <button type="submit" class="btn btn-dark" style="padding: 12px 28px; font-size: 0.95rem;">
+              📢 ارسال پیام به همه کاربران
+            </button>
+          </form>
+        </div>
+
+        <div>
+          <!-- Current Active Banner Status -->
+          <div style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 22px;">
+            <h4 style="font-size: 1rem; font-weight: 800; margin-bottom: 12px;">وضعیت بنر اعلان بالای سایت</h4>
+            <div id="admin-current-banner-preview" style="padding: 14px; background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 8px; margin-bottom: 16px; font-size: 0.88rem; color: var(--text-dark);">
+              در حال حاضر اطلاعیه سراسری فعال است.
+            </div>
+            <button class="btn btn-outline" style="width: 100%; color: var(--accent-red); border-color: #fecaca; font-size: 0.85rem;" onclick="adminRemoveBanner()">
+              حذف اعلان بالای سایت
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Operational Panel: Blocked Users (کاربران مسدود شده) -->
+    <div id="admin-view-blocked" class="admin-tab-panel" style="display: none;">
+      <div class="admin-section-header">
+        <div>
+          <h3 style="font-size: 1.35rem; font-weight: 900;">مدیریت کاربران مسدود شده</h3>
+          <p style="font-size: 0.85rem; color: var(--text-subtle); margin-top: 4px;">مشاهده لیست کاربران محدود شده، دلیل و مدت زمان مسدودی، با قابلیت رفع مسدودی فوری</p>
+        </div>
+        <button class="btn btn-dark" onclick="openQuickBanModal()">
+          <span>+ مسدودسازی کاربر جدید</span>
+        </button>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>نام کاربر</th>
+              <th>شناسه / شماره</th>
+              <th>مدت زمان مسدودی</th>
+              <th>علت مسدودی</th>
+              <th>تاریخ ثبت</th>
+              <th style="text-align: left;">عملیات</th>
+            </tr>
+          </thead>
+          <tbody id="admin-blocked-table-body">
+            <!-- Blocked users loaded via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal: Add Product -->
+  <div class="modal-backdrop" id="add-product-modal">
+    <div class="modal-dialog" style="max-width: 520px;">
+      <button class="modal-close-btn" onclick="document.getElementById('add-product-modal').classList.remove('open')">✕</button>
+      <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 20px;">افزودن محصول جدید</h3>
+      <form onsubmit="adminAddProduct(event)">
+        <div class="auth-input-group">
+          <label class="auth-input-label">نام محصول:</label>
+          <input type="text" id="new-p-title" class="auth-input" placeholder="مثال: NovaPods X3" required />
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-input-label">دسته‌بندی:</label>
+          <select id="new-p-category" class="auth-input">
+            <option value="headphones">هدفون و هندزفری</option>
+            <option value="chargers">شارژر و کابل</option>
+            <option value="powerbanks">پاوربانک</option>
+            <option value="smartwatches">ساعت هوشمند</option>
+            <option value="cases">قاب و کاور</option>
+            <option value="accessories">لوازم جانبی</option>
+          </select>
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-input-label">قیمت (تومان):</label>
+          <input type="number" id="new-p-price" class="auth-input" placeholder="مثال: 2950000" required />
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-input-label">آدرس تصویر (URL):</label>
+          <input type="url" id="new-p-image" class="auth-input" placeholder="https://..." />
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-input-label">توضیحات کوتاه:</label>
+          <textarea id="new-p-desc" class="auth-input" rows="3" placeholder="توضیحات کوتاه درباره امکانات محصول..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-dark" style="width: 100%; margin-top: 10px;">ثبت و انتشار محصول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Product (بخش اصلاح محصول) -->
+  <div class="modal-backdrop" id="edit-product-modal">
+    <div class="modal-dialog" style="max-width: 520px;">
+      <button class="modal-close-btn" onclick="closeEditProductModal()">✕</button>
+      <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 20px;">اصلاح و ویرایش محصول</h3>
+      <form onsubmit="adminSaveEditedProduct(event)">
+        <input type="hidden" id="edit-p-id" />
+        <div class="auth-input-group">
+          <label class="auth-input-label">نام محصول:</label>
+          <input type="text" id="edit-p-title" class="auth-input" required />
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-input-label">دسته‌بندی:</label>
+          <select id="edit-p-category" class="auth-input">
+            <option value="headphones">هدفون و هندزفری</option>
+            <option value="chargers">شارژر و کابل</option>
+            <option value="powerbanks">پاوربانک</option>
+            <option value="smartwatches">ساعت هوشمند</option>
+            <option value="cases">قاب و کاور</option>
+            <option value="accessories">لوازم جانبی</option>
+          </select>
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-input-label">قیمت (تومان):</label>
+          <input type="number" id="edit-p-price" class="auth-input" required />
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-input-label">آدرس تصویر (URL):</label>
+          <input type="url" id="edit-p-image" class="auth-input" required />
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-input-label">توضیحات کوتاه:</label>
+          <textarea id="edit-p-desc" class="auth-input" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-dark" style="width: 100%; margin-top: 10px;">ذخیره تغییرات محصول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Ban User -->
+  <div class="modal-backdrop" id="ban-user-modal">
+    <div class="modal-dialog" style="max-width: 460px;">
+      <button class="modal-close-btn" onclick="closeBanModal()">✕</button>
+      <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; color: var(--accent-red);">مسدودسازی کاربر</h3>
+      <p style="font-size: 0.9rem; color: var(--text-subtle); margin-bottom: 20px;">
+        مسدود کردن کاربر: <strong id="ban-modal-target-name"></strong>
+      </p>
+      <form onsubmit="confirmBanUser(event)">
+        <div class="auth-input-group">
+          <label class="auth-input-label">مدت زمان مسدودی:</label>
+          <select id="ban-duration-select" class="auth-input">
+            <option value="1">۱ ساعت</option>
+            <option value="24" selected>۲۴ ساعت (یک روز)</option>
+            <option value="168">۷ روز (یک هفته)</option>
+            <option value="720">۳۰ روز (یک ماه)</option>
+            <option value="permanent">مسدودسازی دائم</option>
+          </select>
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-input-label">علت مسدودی:</label>
+          <input type="text" id="ban-reason-input" class="auth-input" placeholder="مثال: ارسال پیام‌های نامناسب یا نقض قوانین" required />
+        </div>
+        <button type="submit" class="btn btn-danger" style="width: 100%; padding: 12px; margin-top: 10px;">
+          تایید و اعمال مسدودی
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Quick Direct Message (ارسال سریع پیام به کاربر) -->
+  <div class="modal-backdrop" id="quick-direct-message-modal">
+    <div class="modal-dialog" style="max-width: 480px;">
+      <button class="modal-close-btn" onclick="closeDirectMessageModal()">✕</button>
+      <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 6px;">ارسال پیام مستقیم به کاربر</h3>
+      <p style="font-size: 0.85rem; color: var(--text-subtle); margin-bottom: 18px;">این پیام بلافاصله در بخش پشتیبانی کاربر نمایش داده خواهد شد.</p>
+      <form onsubmit="handleQuickDirectMessageSubmit(event)">
+        <div class="auth-input-group">
+          <label class="auth-input-label">نام کاربری یا شماره کاربر:</label>
+          <input type="text" id="quick-msg-username" class="auth-input" placeholder="مثال: kian_customer یا شماره کاربر" required />
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-input-label">متن پیام:</label>
+          <textarea id="quick-msg-text" class="auth-input" rows="4" placeholder="متن پیام پشتیبانی را اینجا بنویسید..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-dark" style="width: 100%; margin-top: 10px;">ارسال فوری پیام به کاربر</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
